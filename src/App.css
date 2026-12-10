@@ -924,6 +924,47 @@ a:focus-visible, button:focus-visible, summary:focus-visible {outline:3px solid 
   .bear-sketch::before { transform: translateX(7%); }
 }
 
+.art-signbridge {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 44%, #f3eaf0, #e5dbe7);
+}
+
+.signbridge-preview {
+  width: min(66%, 228px);
+  overflow: hidden;
+  border: 6px solid #fffdf9;
+  border-radius: 17px;
+  background: #fffdf9;
+  box-shadow: 10px 11px 0 #c7b7cb55;
+}
+
+.signbridge-camera {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  border-radius: 11px;
+  background: #ded2e2;
+}
+
+.signbridge-camera span {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border: 1px dashed #8c7294;
+  border-radius: 10px;
+  font-size: 34px;
+}
+
+.signbridge-caption {
+  padding: 7px 4px 2px;
+  color: #65506e;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
 .signbridge-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
