@@ -225,7 +225,7 @@ function Projects() {
     <div className="listing-grid">
       <ContentCard to="/projects/memore" number="01" type="MOBILE APP" title="MEMO:RE" description="추억을 나만의 티켓으로 기록하는 모바일 앱" tags={['React Native', 'TypeScript', 'Expo']} artwork={<MemoArt />} footer="2026.09 – 진행 중 · 산학협력 팀 프로젝트" />
       <ContentCard to="/projects/game" number="02" type="GAME" title="하늘에서 음식이 내린다면" description="방향키로 음식을 모으는 3단계 아케이드 게임." tags={['Kotlin', 'LibGDX', 'Gradle']} artwork={<GameArt />} footer="2026.05 – 06 · 3인 팀 프로젝트" />
-      <ContentCard to="/projects/signbridge" number="03" type="ON-DEVICE AI" title="SignBridge" description="카메라로 입력한 한국수어 동작을 기기에서 인식해 한국어 단어로 표시하는 프로젝트" tags={['Python', 'MediaPipe', 'ONNX Runtime']} artwork={<SignBridgeArt />} footer="2026.12 최종 발표 · 2인 팀 프로젝트" />
+      <ContentCard to="/projects/signbridge" number="03" type="ON-DEVICE AI" title="SignBridge" description="카메라로 입력한 한국수어 동작을 기기에서 인식해 한국어 단어로 표시하는 프로젝트" tags={['Python', 'MediaPipe', 'ONNX Runtime']} artwork={<SignBridgeArt />} footer="2026.12.9 · 2인 팀 프로젝트" />
     </div>
     <div className="page-end-hint">카드를 누르면 프로젝트의 문제 해결 과정을 볼 수 있습니다. <span>♡</span></div>
   </main>;
@@ -719,7 +719,7 @@ function SignBridgeDetail() {
   return <DetailLayout parent="/projects" index="03" type="ON-DEVICE AI" title="SignBridge"
     summary="카메라 앞에서 수어 동작을 하면 해당 한국어 단어를 화면에 표시합니다. 카메라 영상과 손 관절 좌표는 기기에서 처리하며, ‘안녕하세요’, ‘감사합니다’, ‘잠깐’ 등 미리 정의한 한국수어 단어 10종을 인식합니다."
     tags={['Python', 'MediaPipe', 'PyTorch', 'ONNX Runtime', 'Raspberry Pi 5']} aside={<SignBridgeArt />}>
-    <div className="detail-meta"><span>팀 <b>이혜연 · 안지원</b></span><span>최종 발표 <b>2026.12</b></span></div>
+    <div className="detail-meta"><span>팀 <b>이혜연 · 안지원</b></span><span>최종 발표 <b>2026.12.9</b></span></div>
 
     <section aria-labelledby="signbridge-results">
       <h2 id="signbridge-results" className="section-label">경량 1D-ResNet 검증 결과</h2>
