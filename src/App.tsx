@@ -29,7 +29,7 @@ function useRoute() {
   useEffect(() => {
     const names: Record<string, string> = {
       '/': 'Home', '/projects': 'Projects', '/projects/memore': 'MEMO:RE',
-      '/projects/game': 'Kotlin Game', '/activities': 'Activities',
+      '/projects/game': 'Kotlin Game', '/projects/signbridge': 'SignBridge', '/activities': 'Activities',
       '/activities/kaist': 'AI 공모전',
       '/about': 'About me',
     };
@@ -172,8 +172,18 @@ function ActivityArt() {
   return <div className="art art-ai" aria-hidden="true"><div className="agent-card agent-a"><small>agent A</small><strong>추천입니까?</strong></div><span className="agent-connector">⋯⋯↗</span><div className="agent-card agent-b"><small>agent B</small><strong>명령입니까?</strong></div><span className="agent-note">⚑ 해석 차이와 오류 전파</span></div>;
 }
 
-function ContentCard({ to, number, type, title, description, tags, artwork, footer }: { to: string; number: string; type: string; title: ReactNode; description: string; tags: string[]; artwork: ReactNode; footer?: string }) {
-  return <InternalLink to={to} className="content-card"><div className="content-card-art"><span className="content-card-number">{number} / {type}</span>{artwork}</div><div className="content-card-info"><div className="card-name"><h2>{title}</h2><span className="card-go">↗</span></div><p>{description}</p><div className="tag-row">{tags.map(t => <span key={t}>{t}</span>)}</div>{footer && <small className="card-footer">{footer}</small>}</div></InternalLink>;
+function ContentCard({ to, number, type, title, description, tags, artwork, footer }: { to: string; number: string; type: string; title: ReactNode; description: string; tags: string[]; artwork?: ReactNode; footer?: string }) {
+  const label = `${number} / ${type}`;
+  return <InternalLink to={to} className="content-card">
+    {artwork && <div className="content-card-art"><span className="content-card-number">{label}</span>{artwork}</div>}
+    <div className="content-card-info">
+      {!artwork && <span className="page-index">{label}</span>}
+      <div className="card-name"><h2>{title}</h2><span className="card-go">↗</span></div>
+      <p>{description}</p>
+      <div className="tag-row">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+      {footer && <small className="card-footer">{footer}</small>}
+    </div>
+  </InternalLink>;
 }
 
 function Projects() {
@@ -181,6 +191,7 @@ function Projects() {
     <div className="listing-grid">
       <ContentCard to="/projects/memore" number="01" type="MOBILE APP" title="MEMO:RE" description="추억을 나만의 티켓으로 기록하는 모바일 앱" tags={['React Native', 'TypeScript', 'Expo']} artwork={<MemoArt />} footer="2026.09 – 진행 중 · 산학협력 팀 프로젝트" />
       <ContentCard to="/projects/game" number="02" type="GAME" title="하늘에서 음식이 내린다면" description="방향키로 음식을 모으는 3단계 아케이드 게임." tags={['Kotlin', 'LibGDX', 'Gradle']} artwork={<GameArt />} footer="2026.05 – 06 · 3인 팀 프로젝트" />
+      <ContentCard to="/projects/signbridge" number="03" type="ON-DEVICE AI" title="SignBridge" description="카메라로 입력한 한국수어 동작을 기기에서 인식해 한국어 단어로 표시하는 프로젝트" tags={['Python', 'MediaPipe', 'ONNX Runtime']} footer="2026.12 최종 발표 · 2인 팀 프로젝트" />
     </div>
     <div className="page-end-hint">카드를 누르면 프로젝트의 문제 해결 과정을 볼 수 있습니다. <span>♡</span></div>
   </main>;
@@ -670,6 +681,40 @@ function GameDetail() {
   </DetailLayout>;
 }
 
+function SignBridgeDetail() {
+  return <DetailLayout parent="/projects" index="03" type="ON-DEVICE AI" title="SignBridge"
+    summary="카메라 앞에서 수어 동작을 하면 해당 한국어 단어를 화면에 표시합니다. 카메라 영상과 손 관절 좌표는 기기에서 처리하며, ‘안녕하세요’, ‘감사합니다’, ‘잠깐’ 등 미리 정의한 한국수어 단어 10종을 인식합니다."
+    tags={['Python', 'MediaPipe', 'PyTorch', 'ONNX Runtime', 'Raspberry Pi 5']}>
+    <div className="detail-meta"><span>팀 <b>이혜연 · 안지원</b></span><span>최종 발표 <b>2026.12</b></span></div>
+
+    <section aria-labelledby="signbridge-results">
+      <h2 id="signbridge-results" className="section-label">경량 1D-ResNet 검증 결과</h2>
+      <dl className="signbridge-metrics">
+        <div><dt>5-Fold 평균 검증 정확도</dt><dd><strong>85.0%</strong><small>기본 모델 83.0%</small></dd></div>
+        <div><dt>CPU 모델 추론 시간 중앙값</dt><dd><strong>0.087 ms</strong><small>0.193 ms에서 54.8% 감소</small></dd></div>
+        <div><dt>ONNX 파일 크기</dt><dd><strong>0.575 MB</strong><small>1.980 MB에서 71.0% 감소</small></dd></div>
+      </dl>
+      <p className="signbridge-benchmark">최종 발표 기준. 추론 시간은 AMD EPYC CPU 1스레드에서 배치 크기 1로 합성 입력 2,000회를 실행해 모델 연산만 측정했습니다.</p>
+    </section>
+
+    <Note num="01" title="영상에서 손동작의 시간 변화를 추출"
+      issue="동작의 길이와 속도가 달라 모델에 전달할 입력 길이를 일정하게 맞춰야 했습니다."
+      actionLabel="팀 구현"
+      action="수어 10종의 영상 100개에서 MediaPipe로 양손의 관절 좌표를 추출했습니다. 손목과 손 크기를 기준으로 좌표를 정규화하고, 움직임이 있는 구간을 30프레임으로 맞췄습니다."
+      outcome="경량 모델에는 양손 좌표 126개, 양손 상대 위치 3개, 프레임 간 차분 126개를 합쳐 프레임당 255개 특징을 입력했습니다." />
+    <Note num="02" title="경량 모델을 ONNX로 내보내고 CPU에서 검증"
+      issue="초기 504차원 모델을 ONNX로 변환하는 과정에서 연산자 호환 오류가 발생했습니다."
+      actionLabel="팀 구현"
+      action="경량 1D-ResNet을 ONNX opset 12로 내보내고 배치 축만 가변으로 지정했습니다. ONNX Runtime CPU에서 배치 1과 4의 출력 형태와 값이 유한한지 확인했습니다."
+      outcome="웹캠 데모는 최근 30프레임에서 움직임이 감지되면 추론을 실행하고, 예측 단어와 모델 추론 시간을 화면에 표시합니다." />
+    <Note num="03" title="라즈베리파이 5에서 기기 내 추론 시연"
+      issue="학습 환경에서 만든 모델을 실제 보드에서 실행해 수어 영상이 단어로 표시되는지 확인해야 했습니다."
+      actionLabel="팀 검증"
+      action="라즈베리파이 5에서 504차원 특징을 사용하는 영상 기반 데모를 실행하고, HDMI 화면에서 손 관절 표시와 예측 단어를 확인했습니다."
+      outcome="보드 시연은 CPU 기반으로 완료했습니다. 당시 504차원 모델의 DXNN 컴파일은 메모리 요구량으로 중단됐으며, NPU 특징점 추출과 분류기의 연동은 후속 과제로 남았습니다." />
+  </DetailLayout>;
+}
+
 function KaistDetail() {
   return <DetailLayout parent="/activities" index="01" type="IDEA CONTEST" title="2026 KAIST AI × 실패 아이디어 공모전" summary="저희 팀은 소형 LLM을 탑재한 기기들이 자연어로 서로 협상하는 2036년을 상상했습니다. ‘예상’은 ‘확약’으로, ‘추천’은 ‘명령’으로 받아들여지고, 각 기기는 자기 해석 안에서 합리적으로 움직입니다. 그 판단이 이어지면 누구도 직접 결정하지 않은 위험한 결과가 생길 수 있다고 봤습니다." tags={['소형 LLM', '자연어 소통', 'Pre-Mortem', '원인 진단']} aside={<ActivityArt />}>
     <div className="detail-meta"><span>MY PART <b>2단계 원인 진단 · 문헌 및 사례 조사</b></span></div>
@@ -738,6 +783,7 @@ function App() {
     case '/projects': page = <Projects />; break;
     case '/projects/memore': page = <MemoDetail />; break;
     case '/projects/game': page = <GameDetail />; break;
+    case '/projects/signbridge': page = <SignBridgeDetail />; break;
     case '/activities': page = <Activities />; break;
     case '/activities/kaist': page = <KaistDetail />; break;
     case '/about': page = <About />; break;

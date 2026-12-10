@@ -923,3 +923,39 @@ a:focus-visible, button:focus-visible, summary:focus-visible {outline:3px solid 
 @media (max-width: 600px) {
   .bear-sketch::before { transform: translateX(7%); }
 }
+
+.signbridge-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.signbridge-metrics div {
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fffefb;
+}
+
+.signbridge-metrics dt,
+.signbridge-metrics small,
+.signbridge-benchmark {
+  color: #627568;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.signbridge-metrics dd {
+  margin: 4px 0 0;
+}
+
+.signbridge-metrics strong {
+  display: block;
+  color: #52685a;
+  font-size: 28px;
+}
+
+.signbridge-benchmark {
+  margin: 12px 0 22px;
+}
