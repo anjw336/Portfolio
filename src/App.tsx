@@ -168,11 +168,37 @@ function GameArt() {
   return <div className="art art-game" aria-hidden="true"><div className="game-machine"><div className="machine-top"><span>♡</span><span>STAGE 03</span><span>✦</span></div><div className="game-clouds"><span>☁</span><span>☁</span><span>☁</span></div><div className="game-food"><span>🍓</span><span>🍪</span><span>🍋</span></div><div className="game-player">◕‿◕</div><div className="game-ground" /></div></div>;
 }
 
+const handPoints = [
+  [53, 86], [39, 74], [27, 60], [19, 46],
+  [44, 57], [39, 39], [34, 21],
+  [54, 54], [53, 31], [52, 12],
+  [64, 56], [68, 35], [70, 19],
+  [73, 61], [80, 47], [85, 35],
+];
+
+const handConnections = [
+  [0, 1], [1, 2], [2, 3], [0, 4], [4, 5], [5, 6],
+  [4, 7], [7, 8], [8, 9], [7, 10], [10, 11], [11, 12],
+  [10, 13], [13, 14], [14, 15], [13, 0],
+];
+
 function SignBridgeArt() {
   return <div className="art art-signbridge" aria-hidden="true">
-    <div className="signbridge-preview">
-      <div className="signbridge-camera"><span>✋</span></div>
-      <div className="signbridge-caption">안녕하세요</div>
+    <div className="signbridge-artwork">
+      <div className="signbridge-viewfinder">
+        <div className="signbridge-hand">
+          {handConnections.map(([start, end]) => {
+            const [x, y] = handPoints[start];
+            const [nextX, nextY] = handPoints[end];
+            return <i key={`${start}-${end}`} style={{
+              left: x, top: y, width: Math.hypot(nextX - x, nextY - y),
+              transform: `rotate(${Math.atan2(nextY - y, nextX - x)}rad)`,
+            }} />;
+          })}
+          {handPoints.map(([x, y]) => <b key={x + '-' + y} style={{ left: x, top: y }} />)}
+        </div>
+      </div>
+      <div className="signbridge-result"><span>인식 결과</span><strong>안녕하세요</strong></div>
     </div>
   </div>;
 }
