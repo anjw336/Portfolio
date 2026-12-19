@@ -1,6 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#F6EDEF"/>
-  <path d="M23 20v19c0 7-5 10-11 8" fill="none" stroke="#A86F83" stroke-width="6" stroke-linecap="round"/>
-  <path d="M35 20v19c0 7-5 10-11 8" fill="none" stroke="#A86F83" stroke-width="6" stroke-linecap="round"/>
-  <path d="M48 19l1.8 5.2L55 26l-5.2 1.8L48 33l-1.8-5.2L41 26l5.2-1.8Z" fill="#C995A6"/>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Jiwon</title>
+  <g transform="rotate(10 32 32)">
+    <path fill="#B6DCA6" stroke="#FFFDFD" stroke-width="2.5"
+      d="M21 11 C24 -1 40 -1 43 11
+         C56 7 65 21 56 31
+         C68 41 58 56 46 52
+         C44 65 26 66 22 54
+         C9 60 -1 45 8 35
+         C-4 26 6 8 21 11Z"/>
+    <g fill="#30252A">
+      <ellipse cx="24.5" cy="32" rx="4" ry="7"/>
+      <ellipse cx="39.5" cy="32" rx="4" ry="7"/>
+    </g>
+    <g fill="#F5A9B4">
+      <ellipse cx="15" cy="39" rx="4.5" ry="3"/>
+      <ellipse cx="49" cy="39" rx="4.5" ry="3"/>
+    </g>
+  </g>
 </svg>

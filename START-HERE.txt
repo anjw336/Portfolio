@@ -15,6 +15,5 @@ Home → Projects → MEMO:RE 또는 Kotlin 게임 상세
 Home → Activities → AI 실패 아이디어 또는 AI 협업 규칙 상세
 Home → About → 이력서 / GitHub / 이메일
 
-※ 바로 모양을 보고 싶다면 preview.html을 브라우저로 열어보세요.
-  preview.html은 React 없이 움직이는 독립 미리보기이며, 실제 작업은 React 코드(src 폴더)를 수정하세요.
-  배포 전에는 npm run build를 꼭 실행해 주세요.
+※ npm run dev 실행 후 터미널에 표시되는 주소에서 확인하세요.
+배포 전에는 npm run build를 실행하세요.
