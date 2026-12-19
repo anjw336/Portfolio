@@ -24,8 +24,7 @@ function useRoute() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
   useLayoutEffect(() => {
-    const isDetail = route.startsWith('/projects/') || route.startsWith('/activities/');
-    window.scrollTo({ top: 0, left: 0, behavior: isDetail ? 'instant' : 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [route]);
   useEffect(() => {
     const names: Record<string, string> = {
