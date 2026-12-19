@@ -1100,12 +1100,14 @@ function About() {
       </div>
       <p className="about-story-ending">앞으로도 호기심을 작은 결과물로 만들고, <strong>구현한 기능을 스스로 설명하며 꾸준히 개선하는 개발자</strong>로 성장하겠습니다. <span style={{ color: '#b98292' }}>♥</span></p>
       <div className="about-skills">
-        <h3>TOOLS I WORK WITH</h3>
+        <h3>TECH STACK</h3>
         {[
-          { category: 'CORE', items: ['TypeScript', 'JavaScript', 'React Native', 'Expo'] },
-          { category: 'TOOLS', items: ['VS Code', 'Git (CLI)', 'GitHub', 'Android Studio', 'Expo CLI', 'npm'] },
-          { category: 'LIBRARIES', items: ['Zod', 'AsyncStorage', 'expo-media-library', 'expo-image-picker'] },
-          { category: 'ADDITIONAL', items: ['Kotlin', 'LibGDX', 'Gradle'] },
+          { category: 'LANGUAGES', items: ['TypeScript', 'JavaScript', 'Python', 'Kotlin'] },
+          { category: 'FRONTEND & MOBILE', items: ['React', 'React Native', 'Expo', 'Expo Router'] },
+          { category: 'AI & VISION', items: ['OpenCV', 'MediaPipe', 'ONNX Runtime'] },
+          { category: 'GAME', items: ['LibGDX', 'Gradle'] },
+          { category: 'LIBRARIES', items: ['Zod', 'AsyncStorage'] },
+          { category: 'TOOLS', items: ['Git', 'GitHub', 'VS Code', 'Android Studio', 'Swagger'] },
         ].map(({ category, items }) => (
           <div key={category} className="about-skill-group" style={{ marginTop: '18px' }}>
             <div style={{ marginBottom: '9px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--rose-deep, #a56d7a)' }}>{category}</div>

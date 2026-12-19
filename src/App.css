@@ -1463,7 +1463,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {outline:3px solid 
 .about-main .about-story-ending {color:var(--about-text)!important;background:#fff5d9;border-color:#f6e6b9;font-size:14px!important}
 .about-main .about-story-ending strong {color:#764126}
 .about-main .about-skills h3 {font-size:12px;color:var(--ink);margin:0 0 6px}
-.about-main .about-skill-group {display:grid;grid-template-columns:95px minmax(0,1fr);align-items:baseline;gap:4px}
+.about-main .about-skill-group {display:grid;grid-template-columns:145px minmax(0,1fr);align-items:baseline;gap:4px}
 .about-main .about-skill-group .tag-row {margin:0}
 .about-main .about-skill-group:nth-of-type(2) .tag-row span {background:#e9f6e3;color:#3c6437}
 .about-main .about-skill-group:nth-of-type(3) .tag-row span {background:#f1eafb;color:#674678}
