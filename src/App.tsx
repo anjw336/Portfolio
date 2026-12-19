@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import './App.css';
 
 const github = 'https://github.com/anjw336';
@@ -19,13 +19,14 @@ function useRoute() {
   const current = () => decodeURIComponent(window.location.hash.slice(1) || '/');
   const [route, setRoute] = useState(current);
   useEffect(() => {
-    const update = () => {
-      setRoute(current());
-      window.scrollTo(0, 0);
-    };
+    const update = () => setRoute(current());
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  useLayoutEffect(() => {
+    const isDetail = route.startsWith('/projects/') || route.startsWith('/activities/');
+    window.scrollTo({ top: 0, left: 0, behavior: isDetail ? 'instant' : 'auto' });
+  }, [route]);
   useEffect(() => {
     const names: Record<string, string> = {
       '/': 'Home', '/projects': 'Projects', '/projects/memore': 'MEMO:RE',
