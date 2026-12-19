@@ -106,7 +106,7 @@ function Home() {
   return <main className="paper-home shell" id="main">
     <section className="paper-sheet cover" aria-labelledby="home-title">
       <span className="paper-label">An Jiwon’s Portfolio</span>
-      <h1 id="home-title">만들고, 부딪히고,<br/><em>배워나가는 개발자</em></h1>
+      <h1 id="home-title">직접 만들고,<br/><em>끝까지 고민하는 개발자</em></h1>
       <button type="button" onClick={() => {
         document.getElementById('contents')?.focus({preventScroll:true});
         document.getElementById('contents')?.scrollIntoView();
@@ -226,7 +226,7 @@ function ProjectCover({ kind }: { kind: 'ticket' | 'game' | 'sign' | 'agents' })
 }
 
 function Projects() {
-  return <main className="shell inner-main" id="main"><PageHeading index="01 / PROJECTS" heading="My" highlight="Projects" description="아이디어가 결과물이 되기까지, 직접 만들며 배우고 고민한 이야기입니다." />
+  return <main className="shell inner-main" id="main"><PageHeading index="01 / PROJECTS" heading="My" highlight="Projects" description="앱과 게임, 수어 인식 프로그램을 만들며 사용자의 동작이 화면에 어떻게 전달되는지 고민했습니다." />
     <div className="listing-grid">
       <ContentCard to="/projects/memore" number="01" type="MOBILE APP" title="MEMO:RE" description="같은 날의 추억을 각자의 티켓으로 남기는 그룹 기록 앱" tags={['React Native', 'TypeScript', 'Expo']} artwork={<ProjectCover kind="ticket" />} footer="2026.09.11 – 2026.12.18 · 산학협력 팀 프로젝트" />
       <ContentCard to="/projects/game" number="02" type="GAME" title="하늘에서 음식이 내린다면" description="방향키로 음식을 모으는 3단계 아케이드 게임." tags={['Kotlin', 'LibGDX', 'Gradle']} artwork={<ProjectCover kind="game" />} footer="2026.05 – 06 · 3인 팀 프로젝트" />
@@ -1079,26 +1079,26 @@ function About() {
     </div><span className="about-hello">HELLO AGAIN, I'M JIWON</span><h2>안지원 <small>AN JI WON</small></h2><p>한국항공대학교 소프트웨어공학과<br/>2026.03 편입학 · 3학년 재학 중</p><div className="about-buttons"><a className="button primary-button" href={github} target="_blank" rel="noreferrer">GitHub <Arrow /></a><a className="button secondary-button" href={gmailComposeUrl} target="_blank" rel="noopener noreferrer">Email <Arrow /></a></div></section>
     <div className="about-content">
       <span className="section-label compact">A NOTE FROM JIWON</span>
-      <h2>만드는 재미를 좋아하고,<br/>고쳐가는 과정에서 더 많이 배웁니다.</h2>
-      <p className="about-story-lead">안녕하세요. 저는 떠오른 아이디어를 직접 화면으로 옮기는 일을 좋아합니다. 완벽한 결과를 한 번에 만들기보다 작은 기능부터 구현하고, 예상과 다르게 동작하면 원인을 찾아 해결하며 조금씩 완성해 나갑니다.</p>
+      <h2>제가 만든 기능을<br/>직접 써보는 시간을 좋아합니다.</h2>
+      <p className="about-story-lead">안녕하세요, 안지원입니다. 게임에서는 방향키를 누르는 순간을, 수어 인식 앱에서는 손을 움직인 뒤 단어가 뜨기까지를 유심히 봤습니다. 제게 개발의 재미는 제가 짠 코드가 사람의 움직임에 어떻게 반응하는지 직접 확인하는 데 있습니다.</p>
       <div className="about-story-list">
         <article className="about-story-item">
           <span className="about-story-number">01 / THE FUN PART</span>
-          <h3>내가 만든 것이 움직이는 순간</h3>
-          <p>모바일 앱과 게임 등 서로 다른 프로젝트에서 아이디어를 실제 기능으로 구현했습니다. 화면과 조작 방식이 의도한 대로 연결되어 사용자가 직접 경험할 수 있을 때 가장 큰 보람을 느낍니다.</p>
+          <h3>손을 움직이면 어떤 단어가 뜰까?</h3>
+          <p>SignBridge에서는 수어를 인식하는 과정을 눈으로 볼 수 있게 만들었습니다. 손가락 관절을 선으로 잇고 예측한 단어와 확률을 옆에 띄웠습니다. 덕분에 예상과 다른 단어가 나오면 손의 움직임부터 제대로 잡혔는지 살펴볼 수 있었습니다.</p>
         </article>
         <article className="about-story-item">
           <span className="about-story-number">02 / LITTLE DISCOVERIES</span>
-          <h3>예상대로 되지 않아도, 그게 배움이 되니까</h3>
-          <p>예상과 다른 결과를 만나면 화면을 바로 수정하기보다 먼저 문제를 재현하고 원인을 좁혀갑니다. 기기별 동작 차이와 저장·입력 과정의 예외를 확인하며, 해결에 그치지 않고 다시 발생하지 않도록 개선하는 습관을 길렀습니다.</p>
+          <h3>방금 본 티켓이 왜 또 깜빡일까?</h3>
+          <p>MEMO:RE 보관함을 스크롤하다 보니 조금 전까지 잘 보이던 티켓이 깜빡였습니다. 화면을 그리는 과정을 따라가니 스크롤할 때마다 캔버스가 교체되고 있었습니다. 한 번 만든 축소본을 저장해 두고 같은 크기로 다시 보여줄 때 꺼내 쓰도록 바꿨습니다.</p>
         </article>
         <article className="about-story-item">
           <span className="about-story-number">03 / TOGETHER IS BETTER</span>
-          <h3>혼자보다 함께 만들 때 배우는 것</h3>
-          <p>팀원들과 각자 만든 기능을 연결하면서 서로 다른 코드의 의도와 구현 방식을 이해하고 조율했습니다. 필요한 질문을 하고 제 생각을 명확히 설명하며, 함께 더 나은 해결책을 찾아가는 협업의 가치를 배웠습니다.</p>
+          <h3>팀원이 만든 화면을 하나의 앱으로</h3>
+          <p>MEMO:RE에서 프론트엔드 코드 통합을 맡았습니다. 팀원들이 만든 화면을 연결하면서 다음 화면에 어떤 값이 필요한지 확인하고, 서버 API 명세와 팀이 함께 쓰는 데이터 형식을 대조했습니다. 이 경험을 통해 제 화면에서 보낸 값을 다음 사람이 어떻게 쓸지 먼저 생각하게 됐습니다.</p>
         </article>
       </div>
-      <p className="about-story-ending">앞으로도 호기심을 작은 결과물로 만들고, <strong>구현한 기능을 스스로 설명하며 꾸준히 개선하는 개발자</strong>로 성장하겠습니다. <span style={{ color: '#b98292' }}>♥</span></p>
+      <p className="about-story-ending">앞으로는 <strong>사용자가 어디에서 기다리고 망설이는지 찾아내는 개발자</strong>가 되고 싶습니다. 다음에는 수어 인식 앱에서 손을 움직인 뒤 단어가 뜨기까지 걸리는 시간을 단계별로 재 보고 싶습니다. <span style={{ color: '#b98292' }}>♥</span></p>
       <div className="about-skills">
         <h3>TOOLS I WORK WITH</h3>
         {[
